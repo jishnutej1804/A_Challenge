@@ -24,6 +24,7 @@
 - [🏗️ Engineering Approach](#️-engineering-approach)
 - [📂 Repository Structure](#-repository-structure)
 - [💡 Engineering Philosophy](#-engineering-philosophy)
+- [🏆 November 2026 — 30-Day DSA Challenge](#-november-2026--30-day-dsa-challenge)
 
 ---
 
@@ -290,6 +291,42 @@ The repository covers multiple areas of software engineering.
 | 🔌 APIs | REST APIs, OpenWeather API |
 | 🚀 Deployment | Vercel |
 | 🐙 Version Control | Git, GitHub |
+
+---
+
+# 🏆 November 2026 — 30-Day DSA Challenge
+
+<p align="center">
+  <img src="https://img.shields.io/badge/CHALLENGE-30%2F30%20DAYS-16A34A?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/DSA%20PROBLEMS-29-DC2626?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/CONSISTENCY-100%25-2563EB?style=for-the-badge" />
+</p>
+
+Completed a 30-day coding challenge focused on strengthening Data Structures and Algorithms, problem-solving, and consistency through daily practice.
+
+### Challenge Highlights
+
+- Completed all 30 days of the challenge.
+- Solved 29 DSA problems.
+- Maintained daily GitHub contributions throughout the challenge.
+- Practiced multiple algorithmic approaches and data structures.
+- Documented progress through a dedicated monthly tracker.
+
+### Topics Covered
+
+Arrays • Strings • Hashing • Two Pointers • Sliding Window • Prefix Sum • Binary Search • Linked Lists • Stack • Trees • Graphs • DFS • BFS • Topological Sorting • Dynamic Programming • Greedy Algorithms • Heap • Trie • Data Structure Design
+
+### Final Week Highlights
+
+| Day | Problem | Concept |
+|:---:|:---|:---|
+| 26 | Coin Change | Dynamic Programming |
+| 27 | Word Ladder | Graphs · BFS |
+| 28 | Time-Based Key-Value Store | Binary Search · Design |
+| 29 | Task Scheduler | Greedy · Heap |
+| 30 | LRU Cache | HashMap · Doubly Linked List |
+
+📖 [View November Progress Tracker](Progress/November-2026.md)
 
 ---
 
