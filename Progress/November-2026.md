@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/MONTH-NOVEMBER%202026-DC2626?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/STATUS-IN%20PROGRESS-16A34A?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/STATUS-COMPLETED-16A34A?style=for-the-badge" />
 </p>
 
 ---
@@ -16,24 +16,22 @@
 | 📌 Metric | 📊 Progress |
 |:---|:---:|
 | Total Days | **30** |
-| Completed | **29** |
-| Remaining | **1** |
-| Consistency | **96.7%** |
+| Completed | **30** |
+| Remaining | **0** |
+| Consistency | **100%** |
 
 ### PROGRESS BAR
 
-`▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░` **96.7%**
+`▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓` **100%**
 
 ---
 
 ## ◈ MONTHLY OBJECTIVES
 
 - [x] Maintain consistent GitHub contributions.
-- [ ] Strengthen Data Structures and Algorithms.
-- [ ] Improve programming and technical skills.
-- [ ] Explore new technologies and concepts.
-- [ ] Balance learning with academic commitments.
-- [ ] Complete a meaningful technical project.
+- [x] Strengthen Data Structures and Algorithms.
+- [x] Improve programming and technical skills.
+- [x] Explore new technologies and concepts.
 
 ---
 
@@ -106,7 +104,7 @@
 | Date | Activity | Status |
 |:---|:---|:---:|
 | Nov 29 | Task Scheduler | ✅ |
-| Nov 30 | | ⏳ |
+| Nov 30 | LRU Cache | ✅ |
 
 </details>
 
@@ -116,26 +114,26 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 28 |
-| Technical Concepts Learned | Arrays • Prefix Sum • Strings • Sliding Window • Heap • Hash Set • Hash Map • Frequency Counting • Sets / Hashing • Two Pointers • Prefix & Suffix Products • Kadane's Algorithm • Bitwise XOR • Boyer-Moore • Voting Trees • Recursion • Graphs • DFS • Topological Sorting • Dynamic Programming • 1D DP • 2D Grid • Matrix Traversal • Fibonacci • Linked Lists • Iteration • Stack • Monotonic Stack • Expression Evaluation • Multi-source BFS • Strings • Trie • Design • Greedy • Frequency Counting • Prefix Tree|
+| DSA Problems Solved | 29 |
+| Technical Concepts Learned | Arrays • Strings • Hashing • HashMap • HashSet • Frequency Counting • Two Pointers • Sliding Window • Prefix Sum • Prefix & Suffix Products • Kadane's Algorithm • Bitwise XOR • Boyer-Moore Voting Algorithm • Binary Search • Recursion • Linked Lists • Doubly Linked Lists • Stacks • Monotonic Stack • Expression Evaluation • Binary Trees • Tree Traversal • Graphs • DFS • BFS • Multi-source BFS • Topological Sorting • Shortest Path • Matrix Traversal • Trie • Dynamic Programming • 1D DP • 2D DP • Greedy Algorithms • Heap • Task Scheduling • Data Structure Design • LRU Cache • Time-Based Data Structures|
 | Projects Worked On | — |
-| GitHub Contributions | 29 |
+| GitHub Contributions | 30 |
 
 ---
 
 ## ◈ MONTHLY REFLECTION
 
-**What I learned:**
+### What I learned:
 
-_To be updated at the end of the month._
+Throughout November, I strengthened my problem-solving skills by solving 29 Data Structures and Algorithms problems across multiple topics. I learned and practiced arrays, strings, hashing, two pointers, sliding windows, stacks, trees, graphs, BFS, DFS, binary search, dynamic programming, greedy algorithms, heaps, tries, and data structure design. I also improved my ability to understand problems, choose appropriate approaches, analyze time and space complexity, and implement solutions independently.
 
-**Biggest challenge:**
+### Biggest challenge:
 
-_To be updated at the end of the month._
+Maintaining consistency throughout the month while tackling problems of different difficulty levels and learning unfamiliar algorithms. Some problems required me to think beyond straightforward solutions and understand efficient approaches involving traversal, optimization, and data structure design.
 
-**What I want to improve:**
+### What I want to improve:
 
-_To be updated at the end of the month._
+I want to improve my problem-solving speed, strengthen my understanding of advanced DSA concepts, practice more Medium and Hard problems, revisit the problems I solved to improve my solutions, and continue building practical projects alongside my coding practice.
 
 ---
 
