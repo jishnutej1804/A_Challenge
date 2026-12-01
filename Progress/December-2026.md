@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **0 / 31** |
-| DSA Solved | **0 / 22** |
+| Completed | **1 / 31** |
+| DSA Solved | **1 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **0%** |
+| Consistency | **3%** |
 
-`░░░░░░░░░░░░░░░░░░░░` **0%**
+`█░░░░░░░░░░░░░░░░░░░` **3%**
 
 ---
 
@@ -45,7 +45,7 @@
 
 | Date | Activity | Status |
 |:---|:---|:---:|
-| Dec 01 | Set up December progress tracker & solved Invert Binary Tree | ⏳ |
+| Dec 01 | Set up December progress tracker & solved Invert Binary Tree | ✅ |
 
 </details>
 
@@ -87,10 +87,10 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 0 |
-| Concepts Learned | — |
+| DSA Problems Solved | 1 |
+| Concepts Learned | Binary Tree DFS Inversion |
 | Project Built | SonicTrace |
-| GitHub Contributions | 0 |
+| GitHub Contributions | 3 |
 
 ---
 
