@@ -45,7 +45,7 @@
 
 | Date | Activity | Status |
 |:---|:---|:---:|
-| Dec 01 | Set up December progress tracker & solved Invert Binary Tree | ✅ |
+| Dec 01 | Initialized tracker, solved Invert Binary Tree, added .gitignore & SonicTrace blueprint | ✅ |
 
 </details>
 
@@ -90,7 +90,7 @@
 | DSA Problems Solved | 1 |
 | Concepts Learned | Binary Tree DFS Inversion |
 | Project Built | SonicTrace |
-| GitHub Contributions | 3 |
+| GitHub Contributions | 6 |
 
 ---
 
