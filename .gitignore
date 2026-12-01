@@ -1,8 +1,5 @@
-
-# EcoPulse environment secrets
-Projects/EcoPulse/.env
-Projects/EcoPulse/.env.*
-!Projects/EcoPulse/.env.example
-
-# Node.js dependencies
-Projects/EcoPulse/node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
