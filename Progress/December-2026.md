@@ -1,0 +1,108 @@
+# DECEMBER '26 — THE BUILD LOG
+
+<p align="center">
+  <strong>31 DAYS · SOLVE · BUILD · EVOLVE</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MONTH-DECEMBER%202026-DC2626?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/STATUS-IN%20PROGRESS-2563EB?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/PROJECT-SONICTRACE-16A34A?style=for-the-badge" />
+</p>
+
+---
+
+## ◈ MONTHLY OVERVIEW
+
+| Metric | Progress |
+|:---|:---:|
+| Total Days | **31** |
+| Completed | **0 / 31** |
+| DSA Solved | **0 / 22** |
+| SonicTrace Modules | **0 / 7** |
+| Consistency | **0%** |
+
+`░░░░░░░░░░░░░░░░░░░░` **0%**
+
+---
+
+## ◈ SONICTRACE MODULES
+
+- [ ] **01 · Live Visualizer** — Waveform, radial spectrum & 3-band terrain
+- [ ] **02 · Audio Intelligence** — BPM, RMS energy, spectral centroid & dynamic range
+- [ ] **03 · Audio DNA** — Song fingerprint, generative artwork & comparison
+- [ ] **04 · Rhythm Detective** — Beat tracking, build-ups & drop markers
+- [ ] **05 · Frequency Lab** — Real-time `BiquadFilter` & EQ studio
+- [ ] **06 · Visual Studio** — Custom themes, PNG snapshots & `.webm` video export
+- [ ] **07 · Kinetic Lyrics** — Multilingual Whisper / `.lrc` sync with 4 animations
+
+---
+
+## ◈ WEEKLY LOG
+
+<details open>
+<summary><strong>WEEK 01</strong> · December 01–07</summary>
+
+| Date | Activity | Status |
+|:---|:---|:---:|
+| Dec 01 | Set up December progress tracker & solved Invert Binary Tree | ⏳ |
+
+</details>
+
+<details>
+<summary><strong>WEEK 02</strong> · December 08–14</summary>
+
+| Date | Activity | Status |
+|:---|:---|:---:|
+
+</details>
+
+<details>
+<summary><strong>WEEK 03</strong> · December 15–21</summary>
+
+| Date | Activity | Status |
+|:---|:---|:---:|
+
+</details>
+
+<details>
+<summary><strong>WEEK 04</strong> · December 22–28</summary>
+
+| Date | Activity | Status |
+|:---|:---|:---:|
+
+</details>
+
+<details>
+<summary><strong>WEEK 05</strong> · December 29–31</summary>
+
+| Date | Activity | Status |
+|:---|:---|:---:|
+
+</details>
+
+---
+
+## ◈ ACHIEVEMENTS
+
+| Achievement | Result |
+|:---|:---|
+| DSA Problems Solved | 0 |
+| Concepts Learned | — |
+| Project Built | SonicTrace |
+| GitHub Contributions | 0 |
+
+---
+
+## ◈ MONTHLY REFLECTION
+
+- **What I learned:** _To be updated on Dec 31._
+- **Biggest challenge:** _To be updated on Dec 31._
+- **What I want to improve:** _To be updated on Dec 31._
+
+---
+
+<p align="center">
+  <strong>CONSISTENCY OVER PERFECTION.</strong><br/>
+  <sub>December 2026 · Keep Learning. Keep Building. Keep Growing.</sub>
+</p>
