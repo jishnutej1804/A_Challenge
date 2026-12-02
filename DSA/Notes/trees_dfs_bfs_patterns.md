@@ -1,0 +1,19 @@
+# Binary Tree & BST Recursion Patterns
+
+## 1. Core Tree DFS Patterns
+- **Top-Down (Preorder):** Pass state from parent to children (`root -> left -> right`). Ideal for path sums, depth tracking, and range bounds (`Validate BST`).
+- **Bottom-Up (Postorder):** Compute left and right subtree results first, then combine (`left -> right -> root`). Used in **Invert Binary Tree** and **Maximum Depth**.
+
+## 2. BST Split-Point Pruning (LCA Pattern)
+- Leverage the ordering invariant (`left < root < right`) to discard half the tree at every step:
+  - Both targets `< root.val` → recurse **left** only.
+  - Both targets `> root.val` → recurse **right** only.
+  - Targets diverge (or one equals `root`) → `root` is the **Lowest Common Ancestor**.
+- Runs in $O(h)$ time instead of scanning all $O(n)$ nodes.
+
+## 3. Complexity Quick Reference
+| Approach | Time | Auxiliary Space |
+|:---|:---:|:---:|
+| Recursive DFS (Full Tree) | $O(n)$ | $O(h)$ call stack |
+| BST Guided Search (LCA) | $O(h)$ | $O(h)$ recursive / $O(1)$ iterative |
+| Level-Order BFS (`deque`) | $O(n)$ | $O(w)$ max level width |
