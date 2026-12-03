@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **2 / 31** |
-| DSA Solved | **2 / 22** |
+| Completed | **3 / 31** |
+| DSA Solved | **3 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **6%** |
+| Consistency | **10%** |
 
-`█░░░░░░░░░░░░░░░░░░░` **6%**
+`██░░░░░░░░░░░░░░░░░░` **10%**
 
 ---
 
@@ -47,6 +47,7 @@
 |:---|:---|:---:|
 | Dec 01 | Initialized tracker, solved Invert Binary Tree, added .gitignore & SonicTrace blueprint | ✅ |
 | Dec 02 | Solved Lowest Common Ancestor of a BST & added Tree/BST pattern notes | ✅ |
+| Dec 03 | Solved Kth Smallest Element in a BST & added Inorder early-exit stack notes | ✅ |
 
 </details>
 
@@ -88,10 +89,10 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 2 |
-| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning |
+| DSA Problems Solved | 3 |
+| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack |
 | Project Built | SonicTrace |
-| GitHub Contributions | 9 |
+| GitHub Contributions | 12 |
 
 ---
 
