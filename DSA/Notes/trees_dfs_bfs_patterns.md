@@ -17,3 +17,10 @@
 | Recursive DFS (Full Tree) | $O(n)$ | $O(h)$ call stack |
 | BST Guided Search (LCA) | $O(h)$ | $O(h)$ recursive / $O(1)$ iterative |
 | Level-Order BFS (`deque`) | $O(n)$ | $O(w)$ max level width |
+
+## 4. BST Inorder Sorted-Sequence & Early-Exit Stack
+- **Invariant:** Inorder traversal (Left -> Root -> Right) of a valid BST yields node values in strictly ascending sorted order.
+- **Iterative Early-Exit (Kth Smallest):**
+  - Push left spine onto an explicit stack (while curr: stack.append(curr); curr = curr.left).
+  - Pop nodes one by one, decrement k, and return immediately once k == 0.
+  - Runs in (H + k)$ time and (H)$ auxiliary stack space without touching the rest of the tree.
