@@ -24,3 +24,10 @@
   - Push left spine onto an explicit stack (while curr: stack.append(curr); curr = curr.left).
   - Pop nodes one by one, decrement k, and return immediately once k == 0.
   - Runs in (H + k)$ time and (H)$ auxiliary stack space without touching the rest of the tree.
+
+## 5. Level-Order BFS Boundary Capture
+- **Invariant:** Snapshotting level_size = len(queue) isolates every horizontal depth layer inside a single or i in range(level_size) loop.
+- **Boundary Views:**
+  - i == 0 captures the **Left Side View** (first visible node at each depth).
+  - i == level_size - 1 captures the **Right Side View** (last visible node at each depth).
+- Runs in (n)$ time and (w)$ queue space (where $ is the maximum tree width).
