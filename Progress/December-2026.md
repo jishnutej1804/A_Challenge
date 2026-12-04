@@ -48,6 +48,7 @@
 | Dec 01 | Initialized tracker, solved Invert Binary Tree, added .gitignore & SonicTrace blueprint | ✅ |
 | Dec 02 | Solved Lowest Common Ancestor of a BST & added Tree/BST pattern notes | ✅ |
 | Dec 03 | Solved Kth Smallest Element in a BST & added Inorder early-exit stack notes | ✅ |
+| Dec 04 | Solved Binary Tree Right Side View, added BFS boundary notes & built SonicTrace core app (index.html, styles.css, udioEngine.js, pp.js) | ✅ |
 | Dec 04 | Solved Binary Tree Right Side View & added Level-Order BFS boundary notes | ✅ |
 
 </details>
