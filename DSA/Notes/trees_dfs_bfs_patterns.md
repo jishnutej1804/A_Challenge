@@ -31,3 +31,12 @@
   - i == 0 captures the **Left Side View** (first visible node at each depth).
   - i == level_size - 1 captures the **Right Side View** (last visible node at each depth).
 - Runs in (n)$ time and (w)$ queue space (where $ is the maximum tree width).
+
+## 6. Top-Down Range-Bound Validation (BST Invariant)
+- **Trap:** Checking only local neighbors (
+ode.left.val < node.val < node.right.val) fails when a deep right-descendant of a left child exceeds an ancestor's value.
+- **Interval Narrowing:**
+  - Start with (-inf, +inf) at oot.
+  - Branching **left** tightens the upper bound: (low, node.val).
+  - Branching **right** tightens the lower bound: (node.val, high).
+- Runs in (n)$ time and (h)$ recursion stack space.
