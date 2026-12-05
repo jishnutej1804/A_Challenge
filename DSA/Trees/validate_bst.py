@@ -1,22 +1,3 @@
-class Solution:
-    def isValidBST(self, root):
-        def validate(node, min_val, max_val):
-            if node is None:
-                return True
-
-            if not (min_val < node.val < max_val):
-                return False
-
-            return (
-                validate(node.left, min_val, node.val)
-                and
-                validate(node.right, node.val, max_val)
-            )
-
-        return validate(root, float('-inf'), float('inf'))
-
-
-# Tree Node
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -24,15 +5,33 @@ class TreeNode:
         self.right = right
 
 
-# Test Case 1
+def is_valid_bst(root):
+    def validate(node, low, high):
+        if node is None:
+            return True
+        if not (low < node.val < high):
+            return False
+        return (
+            validate(node.left, low, node.val)
+            and validate(node.right, node.val, high)
+        )
+
+    return validate(root, float("-inf"), float("inf"))
+
+
+# Example 1: [2, 1, 3] -> True
 root1 = TreeNode(2, TreeNode(1), TreeNode(3))
 
-# Test Case 2
-root2 = TreeNode(5, TreeNode(1), TreeNode(4))
-root2.right.left = TreeNode(3)
-root2.right.right = TreeNode(6)
+# Example 2: [5, 1, 4, None, None, 3, 6] -> False
+root2 = TreeNode(5)
+root2.left = TreeNode(1)
+root2.right = TreeNode(4, TreeNode(3), TreeNode(6))
 
-solution = Solution()
+# Example 3: Subtree trap [5, 4, 6, None, None, 3, 7] -> False
+root3 = TreeNode(5)
+root3.left = TreeNode(4)
+root3.right = TreeNode(6, TreeNode(3), TreeNode(7))
 
-print(solution.isValidBST(root1))  # True
-print(solution.isValidBST(root2))  # False
+print(is_valid_bst(root1))
+print(is_valid_bst(root2))
+print(is_valid_bst(root3))
