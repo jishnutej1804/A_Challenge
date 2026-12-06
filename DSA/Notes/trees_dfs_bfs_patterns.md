@@ -40,3 +40,8 @@ ode.left.val < node.val < node.right.val) fails when a deep right-descendant of 
   - Branching **left** tightens the upper bound: (low, node.val).
   - Branching **right** tightens the lower bound: (node.val, high).
 - Runs in (n)$ time and (h)$ recursion stack space.
+
+## 7. Preorder + Inorder Tree Reconstruction
+- **Roles:** preorder supplies root nodes sequentially (Root -> Left -> Right), while inorder partitions remaining nodes into left (in_left .. mid - 1) and right (mid + 1 .. in_right) subtrees.
+- **Optimization:** Precompute {val: idx} for inorder in a hash map for (1)$ splits and pass (in_left, in_right) integer bounds instead of slicing subarrays (reducing (n^2)$ slice copies to (n)$).
+- **Order:** Always recurse on the **left** subtree before the **right** subtree because pre_idx advances in preorder sequence.
