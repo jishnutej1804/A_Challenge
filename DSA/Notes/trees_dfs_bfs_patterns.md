@@ -45,3 +45,14 @@ ode.left.val < node.val < node.right.val) fails when a deep right-descendant of 
 - **Roles:** preorder supplies root nodes sequentially (Root -> Left -> Right), while inorder partitions remaining nodes into left (in_left .. mid - 1) and right (mid + 1 .. in_right) subtrees.
 - **Optimization:** Precompute {val: idx} for inorder in a hash map for (1)$ splits and pass (in_left, in_right) integer bounds instead of slicing subarrays (reducing (n^2)$ slice copies to (n)$).
 - **Order:** Always recurse on the **left** subtree before the **right** subtree because pre_idx advances in preorder sequence.
+
+## 8. Post-Order Single-Branch Gain & Global Split Path
+- **Two Values Per Node:**
+  - **Local Split Candidate:** 
+ode.val + left_gain + right_gain represents a path peaking at 
+ode (updates global est).
+  - **Returned Branch Gain:** 
+ode.val + max(left_gain, right_gain) is passed upward to 
+ode's parent, since a path cannot fork into both subtrees when continuing upward.
+- **Negative Pruning:** Clamp negative child gains with max(dfs(child), 0) so negative subtrees are dropped rather than dragged into the sum.
+- Runs in (n)$ time and (h)$ recursion stack space.
