@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **10 / 31** |
-| DSA Solved | **10 / 22** |
+| Completed | **11 / 31** |
+| DSA Solved | **11 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **32%** |
+| Consistency | **35%** |
 
-`██████░░░░░░░░░░░░░░` **32%**
+`███████░░░░░░░░░░░░░` **35%**
 
 ---
 
@@ -91,8 +91,8 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 10 |
-| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS |
+| DSA Problems Solved | 11 |
+| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal |
 | Project Built | SonicTrace |
 | GitHub Contributions | 15 |
 
