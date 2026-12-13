@@ -29,6 +29,11 @@
     <div class="stage-head">
       <h2 id="moduleTitle">Live Visualizer</h2>
       <p id="moduleDesc">Real-time spectrum and waveform</p>
+      <div id="vizModes" role="group" aria-label="Visualizer mode">
+        <button type="button" class="btn play" data-mode="scope" aria-current="true">Oscilloscope</button>
+        <button type="button" class="btn" data-mode="ring" aria-current="false">Radial Ring</button>
+        <button type="button" class="btn" data-mode="terrain" aria-current="false">Terrain</button>
+      </div>
     </div>
     <div class="canvas-wrap">
       <canvas id="mainCanvas" aria-label="Audio visualization"></canvas>

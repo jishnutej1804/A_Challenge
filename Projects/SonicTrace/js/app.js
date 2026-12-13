@@ -1,8 +1,9 @@
 import engine from './audioEngine.js';
+import { createVisualizer } from './visualizer.js';
 
 const $ = id => document.getElementById(id);
 const ui = Object.fromEntries([
-  'status', 'stage', 'moduleTitle', 'moduleDesc', 'mainCanvas', 'overlay', 'fileInput', 'micBtn',
+  'status', 'stage', 'moduleTitle', 'moduleDesc', 'mainCanvas', 'overlay', 'vizModes', 'fileInput', 'micBtn',
   'demoBtn', 'playBtn', 'currentTime', 'scrubber', 'duration', 'volume', 'trackName'
 ].map(id => [id, $(id)]));
 
@@ -16,7 +17,7 @@ const modules = {
 };
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-const ctx = ui.mainCanvas.getContext('2d');
+const viz = createVisualizer(ui.mainCanvas, engine);
 let activeModule = 'live';
 let trackLabel = 'No source loaded';
 let scrubbing = false;
@@ -30,7 +31,10 @@ function selectTab(tab) {
   ui.stage.setAttribute('aria-labelledby', tab.id);
   ui.moduleTitle.textContent = tab.textContent;
   ui.moduleDesc.textContent = modules[activeModule];
-  ui.overlay.hidden = activeModule === 'live';
+  const live = activeModule === 'live';
+  ui.overlay.hidden = live;
+  ui.vizModes.hidden = !live;
+  if (live) viz.start(); else viz.stop();
 }
 
 tabs.forEach((tab, index) => {
@@ -113,54 +117,25 @@ ui.scrubber.addEventListener('change', async () => {
 ui.volume.addEventListener('input', () => engine.setVolume(Number(ui.volume.value)));
 engine.addEventListener('statechange', render);
 
-new ResizeObserver(([{ contentRect }]) => {
-  const ratio = window.devicePixelRatio || 1;
-  ui.mainCanvas.width = Math.round(contentRect.width * ratio);
-  ui.mainCanvas.height = Math.round(contentRect.height * ratio);
-}).observe(ui.mainCanvas);
-
-function drawLive() {
-  const { width, height } = ui.mainCanvas;
-  const freq = engine.getFreqData();
-  const time = engine.getTimeData();
-  const bars = 96;
-  const gradient = ctx.createLinearGradient(0, height, 0, 0);
-  gradient.addColorStop(0, '#9b7bff');
-  gradient.addColorStop(1, '#38e8ff');
-  ctx.fillStyle = gradient;
-
-  const minHz = 30;
-  const maxHz = Math.min(18000, engine.sampleRate / 2);
-  const binHz = engine.sampleRate / 2 / freq.length;
-  const binAt = i => Math.floor(minHz * (maxHz / minHz) ** (i / bars) / binHz);
-
-  for (let i = 0; i < bars; i++) {
-    const start = binAt(i);
-    const level = Math.max(...freq.subarray(start, Math.max(binAt(i + 1), start + 1))) / 255;
-    const barHeight = Math.max(2, level * height * 0.6);
-    ctx.fillRect(i * width / bars, height - barHeight, width / bars * 0.7, barHeight);
-  }
-
-  ctx.beginPath();
-  time.forEach((value, i) => {
-    const x = i / (time.length - 1) * width;
-    const y = height * 0.22 + (value - 128) / 128 * height * 0.18;
-    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+ui.vizModes.addEventListener('click', ({ target }) => {
+  const picked = target.closest('button');
+  if (!picked) return;
+  viz.setMode(picked.dataset.mode);
+  ui.vizModes.querySelectorAll('button').forEach(button => {
+    const active = button === picked;
+    button.classList.toggle('play', active);
+    button.setAttribute('aria-current', active);
   });
-  ctx.strokeStyle = '#e8ecf6';
-  ctx.lineWidth = window.devicePixelRatio || 1;
-  ctx.stroke();
-}
+});
 
-function frame() {
-  ctx.clearRect(0, 0, ui.mainCanvas.width, ui.mainCanvas.height);
-  if (activeModule === 'live') drawLive();
+function tick() {
   if (!scrubbing) {
     ui.scrubber.value = engine.currentTime;
     ui.currentTime.textContent = formatTime(engine.currentTime);
   }
-  requestAnimationFrame(frame);
+  requestAnimationFrame(tick);
 }
 
 render();
-frame();
+viz.start();
+tick();
