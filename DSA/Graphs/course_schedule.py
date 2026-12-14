@@ -1,35 +1,36 @@
-
 from collections import deque
 
+
 def can_finish(num_courses, prerequisites):
-    graph = [[] for _ in range(num_courses)]
+    adj = [[] for _ in range(num_courses)]
     indegree = [0] * num_courses
 
-    for course, prerequisite in prerequisites:
-        graph[prerequisite].append(course)
+    for course, prereq in prerequisites:
+        adj[prereq].append(course)
         indegree[course] += 1
 
-    queue = deque()
-
-    for course in range(num_courses):
-        if indegree[course] == 0:
-            queue.append(course)
-
+    queue = deque(i for i in range(num_courses) if indegree[i] == 0)
     completed = 0
 
     while queue:
-        current = queue.popleft()
+        curr = queue.popleft()
         completed += 1
-
-        for neighbor in graph[current]:
-            indegree[neighbor] -= 1
-
-            if indegree[neighbor] == 0:
-                queue.append(neighbor)
+        for nxt in adj[curr]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
 
     return completed == num_courses
 
+
+# Example 1: Valid prerequisite chain (0 -> 1) -> True
 print(can_finish(2, [[1, 0]]))
+
+# Example 2: Direct 2-cycle (0 <-> 1) -> False
 print(can_finish(2, [[1, 0], [0, 1]]))
-print(can_finish(4, [[1, 0], [2, 1], [3, 2]]))
-print(can_finish(3, [[1, 0], [2, 1], [0, 2]]))
+
+# Example 3: Multi-branch DAG -> True
+print(can_finish(4, [[1, 0], [2, 0], [3, 1], [3, 2]]))
+
+# Example 4: Disconnected cycle alongside valid courses -> False
+print(can_finish(4, [[1, 0], [2, 3], [3, 2]]))
