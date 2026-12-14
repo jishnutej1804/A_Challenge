@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **13 / 31** |
-| DSA Solved | **13 / 22** |
+| Completed | **14 / 31** |
+| DSA Solved | **14 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **42%** |
+| Consistency | **45%** |
 
-`████████░░░░░░░░░░░░` **42%**
+`█████████░░░░░░░░░░░` **45%**
 
 ---
 
@@ -91,8 +91,8 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 13 |
-| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking |
+| DSA Problems Solved | 14 |
+| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking, Directed Cycle Detection & Kahn's BFS Topological Sort |
 | Project Built | SonicTrace |
 | GitHub Contributions | 15 |
 
