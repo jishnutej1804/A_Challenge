@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **16 / 31** |
-| DSA Solved | **16 / 22** |
+| Completed | **17 / 31** |
+| DSA Solved | **17 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **52%** |
+| Consistency | **55%** |
 
-`██████████░░░░░░░░░░` **52%**
+`███████████░░░░░░░░░` **55%**
 
 ---
 
@@ -91,8 +91,8 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 16 |
-| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking, Directed Cycle Detection & Kahn's BFS Topological Sort, Topological Ordering Construction & Cycle Empty-Return, Disjoint Set Union (Union-Find) & Component Counting |
+| DSA Problems Solved | 17 |
+| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking, Directed Cycle Detection & Kahn's BFS Topological Sort, Topological Ordering Construction & Cycle Empty-Return, Disjoint Set Union (Union-Find) & Component Counting, Undirected Cycle Detection & Redundant Edge Identification |
 | Project Built | SonicTrace |
 | GitHub Contributions | 15 |
 
