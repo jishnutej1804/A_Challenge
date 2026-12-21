@@ -17,12 +17,12 @@
 | Metric | Progress |
 |:---|:---:|
 | Total Days | **31** |
-| Completed | **20 / 31** |
-| DSA Solved | **20 / 22** |
+| Completed | **21 / 31** |
+| DSA Solved | **21 / 22** |
 | SonicTrace Modules | **0 / 7** |
-| Consistency | **65%** |
+| Consistency | **68%** |
 
-`█████████████░░░░░░░` **65%**
+`██████████████░░░░░░` **68%**
 
 ---
 
@@ -91,8 +91,8 @@
 
 | Achievement | Result |
 |:---|:---|
-| DSA Problems Solved | 20 |
-| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking, Directed Cycle Detection & Kahn's BFS Topological Sort, Topological Ordering Construction & Cycle Empty-Return, Disjoint Set Union (Union-Find) & Component Counting, Undirected Cycle Detection & Redundant Edge Identification, Tree Validation Conditions (E = V - 1 & Acyclicity), Unweighted Shortest Path BFS & Wildcard Bucket Optimization, Minimum Spanning Tree (Prim's Algorithm) |
+| DSA Problems Solved | 21 |
+| Concepts Learned | Binary Tree DFS Inversion, BST Split-Point Pruning, BST Inorder Stack, Level-Order BFS, BST Range Validation, Preorder+Inorder Tree Reconstruction, Post-Order Branch Gain & Split Path, 4-Directional Grid Flood-Fill, Component Size Aggregation, Multi-Source Grid BFS, Reverse Border-Inward Multi-Source Traversal, Border-Connected Safe-Zone Marking, Graph Deep-Copy & Hash-Map Visited Tracking, Directed Cycle Detection & Kahn's BFS Topological Sort, Topological Ordering Construction & Cycle Empty-Return, Disjoint Set Union (Union-Find) & Component Counting, Undirected Cycle Detection & Redundant Edge Identification, Tree Validation Conditions (E = V - 1 & Acyclicity), Unweighted Shortest Path BFS & Wildcard Bucket Optimization, Minimum Spanning Tree (Prim's Algorithm), Dijkstra's Algorithm (Weighted Shortest Paths) |
 | Project Built | SonicTrace |
 | GitHub Contributions | 15 |
 
