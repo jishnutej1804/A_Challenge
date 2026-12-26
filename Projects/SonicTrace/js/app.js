@@ -1,10 +1,11 @@
 import engine from './audioEngine.js';
 import { createVisualizer } from './visualizer.js';
+import { createAudioIntel } from './audioIntel.js';
 
 const $ = id => document.getElementById(id);
 const ui = Object.fromEntries([
   'status', 'stage', 'moduleTitle', 'moduleDesc', 'mainCanvas', 'overlay', 'vizModes', 'fileInput', 'micBtn',
-  'demoBtn', 'playBtn', 'currentTime', 'scrubber', 'duration', 'volume', 'trackName'
+  'demoBtn', 'playBtn', 'currentTime', 'scrubber', 'duration', 'volume', 'trackName', 'intelPanel', 'canvasWrap'
 ].map(id => [id, $(id)]));
 
 const modules = {
@@ -18,6 +19,7 @@ const modules = {
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const viz = createVisualizer(ui.mainCanvas, engine);
+const intel = createAudioIntel(ui.intelPanel, engine);
 let activeModule = 'live';
 let trackLabel = 'No source loaded';
 let scrubbing = false;
@@ -32,9 +34,13 @@ function selectTab(tab) {
   ui.moduleTitle.textContent = tab.textContent;
   ui.moduleDesc.textContent = modules[activeModule];
   const live = activeModule === 'live';
+  const isIntel = activeModule === 'intel';
   ui.overlay.hidden = live;
   ui.vizModes.hidden = !live;
+  ui.intelPanel.hidden = !isIntel;
+  ui.canvasWrap.hidden = isIntel;
   if (live) viz.start(); else viz.stop();
+  if (isIntel) intel.start(); else intel.stop();
 }
 
 tabs.forEach((tab, index) => {
