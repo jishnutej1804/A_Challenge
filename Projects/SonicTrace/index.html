@@ -6,6 +6,7 @@
   <title>SonicTrace</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fx.css">
 </head>
 <body>
   <header class="topbar glass">
@@ -35,7 +36,8 @@
         <button type="button" class="btn" data-mode="terrain" aria-current="false">Terrain</button>
       </div>
     </div>
-    <div class="canvas-wrap">
+    <div id="intelPanel" class="intel" hidden></div>
+    <div id="canvasWrap" class="canvas-wrap">
       <canvas id="mainCanvas" aria-label="Audio visualization"></canvas>
       <div id="overlay" class="overlay" hidden>Module analysis not yet implemented</div>
     </div>
@@ -62,5 +64,6 @@
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/fx.js"></script>
 </body>
 </html>
