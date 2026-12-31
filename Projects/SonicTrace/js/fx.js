@@ -1,66 +1,38 @@
-// Vanilla takes on React Bits effects: Aurora, Spotlight Card, Split Text, Click Spark, sliding tab pill.
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+import engine from './audioEngine.js';
 
-// Aurora
-const aurora = Object.assign(document.createElement('div'), { className: 'aurora' });
-aurora.setAttribute('aria-hidden', 'true');
-aurora.innerHTML = '<i></i><i></i><i></i>';
-document.body.prepend(aurora);
+// Light / dark toggle
+const themeBtn = document.getElementById('themeBtn');
+const root = document.documentElement;
+const label = () => { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
 
-// Spotlight that follows the pointer
-addEventListener('pointermove', ({ target, clientX, clientY }) => {
-  const card = target.closest?.('.glass, .intel-card');
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty('--mx', `${clientX - box.left}px`);
-  card.style.setProperty('--my', `${clientY - box.top}px`);
-}, { passive: true });
-
-// Sliding tab pill
-const nav = document.querySelector('.tabs');
-const pill = Object.assign(document.createElement('span'), { className: 'pill' });
-pill.setAttribute('aria-hidden', 'true');
-nav.prepend(pill);
-function movePill() {
-  const tab = nav.querySelector('[aria-selected="true"]');
-  Object.assign(pill.style, {
-    width: `${tab.offsetWidth}px`, height: `${tab.offsetHeight}px`,
-    transform: `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`
-  });
-}
-new MutationObserver(movePill).observe(nav, { subtree: true, attributeFilter: ['aria-selected'] });
-new ResizeObserver(movePill).observe(nav);
-
-// Split text reveal on the module title
-const title = document.getElementById('moduleTitle');
-const watcher = new MutationObserver(split);
-function split() {
-  if (still.matches) return;
-  watcher.disconnect();
-  const text = title.textContent;
-  title.setAttribute('aria-label', text);
-  title.replaceChildren(...[...text].map((char, i) => {
-    const span = Object.assign(document.createElement('span'), { className: 'char', textContent: char });
-    span.setAttribute('aria-hidden', 'true');
-    span.style.animationDelay = `${i * 25}ms`;
-    return span;
-  }));
-  watcher.observe(title, { childList: true });
-}
-split();
-
-// Click spark
-addEventListener('click', ({ clientX, clientY, detail }) => {
-  if (still.matches || !detail) return;
-  for (let i = 0; i < 8; i++) {
-    const spark = Object.assign(document.createElement('span'), { className: 'spark' });
-    spark.style.left = `${clientX}px`;
-    spark.style.top = `${clientY}px`;
-    document.body.append(spark);
-    spark.animate(
-      [{ transform: `rotate(${i * 45}deg) translateX(6px) scaleX(1)` },
-       { transform: `rotate(${i * 45}deg) translateX(26px) scaleX(0)` }],
-      { duration: 400, easing: 'ease-out' }
-    ).onfinish = () => spark.remove();
-  }
+themeBtn.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  label();
+  dispatchEvent(new Event('themechange'));
 });
+label();
+
+// Comic "BOOM!" on heavy bass hits
+const boom = document.getElementById('boom');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let previous = 0, lastBoom = 0;
+
+function listen(now) {
+  requestAnimationFrame(listen);
+  if (calm.matches || !(engine.isPlaying || engine.isMicActive)) return;
+  const data = engine.getFreqData();
+  const bass = (data[1] + data[2] + data[3] + data[4]) / 1020;
+  if (bass > 0.7 && bass - previous > 0.04 && now - lastBoom > 1800) {
+    lastBoom = now;
+    boom.textContent = ['BOOM!', 'THUMP!', 'WHAM!'][Math.floor(Math.random() * 3)];
+    boom.animate(
+      [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' },
+       { opacity: 1, transform: 'scale(1.15) rotate(-8deg)', offset: 0.3 },
+       { opacity: 0, transform: 'scale(1) rotate(-8deg)' }],
+      { duration: 700 }
+    );
+  }
+  previous = bass;
+}
+requestAnimationFrame(listen);
