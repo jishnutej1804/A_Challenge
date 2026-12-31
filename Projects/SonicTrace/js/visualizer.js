@@ -5,9 +5,9 @@ const RING_BARS = 128;
 const RIDGE_POINTS = 72;
 const TRAILS = 4;
 const BANDS = [
-  { name: 'Treble', lo: 2000, hi: 16000, hue: 48, base: 0.52, reach: 0.3 },
-  { name: 'Mids', lo: 150, hi: 2000, hue: 175, base: 0.72, reach: 0.4 },
-  { name: 'Bass', lo: 20, hi: 150, hue: 320, base: 0.92, reach: 0.5 }
+  { name: 'Treble', lo: 2000, hi: 16000, hue: 215, base: 0.52, reach: 0.3 },
+  { name: 'Mids', lo: 150, hi: 2000, hue: 43, base: 0.72, reach: 0.4 },
+  { name: 'Bass', lo: 20, hi: 150, hue: 7, base: 0.92, reach: 0.5 }
 ];
 
 const follow = (cur, target, dt) =>
@@ -26,6 +26,15 @@ export function createVisualizer(canvas, engine) {
   let raf = 0;
   let last = 0;
   let bass = 0;
+  let ink, paper;
+  const readTheme = () => {
+    const css = getComputedStyle(document.documentElement);
+    ink = css.getPropertyValue('--line').trim();
+    paper = css.getPropertyValue('--surface').trim();
+    trails.length = 0;
+  };
+  readTheme();
+  window.addEventListener('themechange', readTheme);
 
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
@@ -62,12 +71,14 @@ export function createVisualizer(canvas, engine) {
 
     ctx.clearRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+    ctx.strokeStyle = ink;
+    ctx.globalAlpha = 0.1;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 1; i < 8; i++) { ctx.moveTo(w * i / 8, 0); ctx.lineTo(w * i / 8, h); }
     for (let i = 1; i < 4; i++) { ctx.moveTo(0, h * i / 4); ctx.lineTo(w, h * i / 4); }
     ctx.stroke();
+    ctx.globalAlpha = 1;
 
     const trace = new Path2D();
     for (let i = 0; i < n; i++) {
@@ -79,29 +90,26 @@ export function createVisualizer(canvas, engine) {
     trails.length = Math.min(trails.length, TRAILS);
 
     const gradient = ctx.createLinearGradient(0, 0, w, 0);
-    gradient.addColorStop(0, '#38e8ff');
-    gradient.addColorStop(0.5, '#9b7bff');
-    gradient.addColorStop(1, '#ff4fd8');
+    gradient.addColorStop(0, ink);
+    gradient.addColorStop(0.5, '#e8432e');
+    gradient.addColorStop(1, '#2f6fd0');
     ctx.lineJoin = 'bevel';
     ctx.strokeStyle = gradient;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 2;
     for (let i = trails.length - 1; i > 0; i--) {
       ctx.globalAlpha = 0.28 * (1 - i / TRAILS);
       ctx.stroke(trails[i]);
     }
-    for (const [width, alpha] of [[10, 0.1], [5, 0.22], [2.5, 1]]) {
+    for (const [width, alpha] of [[4, 1]]) {
       ctx.globalAlpha = alpha;
       ctx.lineWidth = width;
       ctx.stroke(trace);
     }
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.lineWidth = 1;
-    ctx.stroke(trace);
-  }
+      }
 
   function ring(now, dt) {
-    const { w, h, dpr } = view;
+    const { w, h } = view;
     const freq = engine.getFreqData();
     const cx = w / 2;
     const cy = h / 2;
@@ -113,20 +121,12 @@ export function createVisualizer(canvas, engine) {
 
     const r = size * 0.2 * (1 + bass * 0.25);
     const reach = size * 0.27;
-    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.2);
-    glow.addColorStop(0, `hsla(320, 100%, 60%, ${bass * 0.45})`);
-    glow.addColorStop(1, 'hsla(320, 100%, 60%, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
 
-    ctx.shadowColor = '#ff4fd8';
-    ctx.shadowBlur = (8 + bass * 30) * dpr;
-    ctx.strokeStyle = `rgba(255, 255, 255, ${0.35 + bass * 0.65})`;
-    ctx.lineWidth = 2 + bass * 3;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 4 + bass * 4;
     ctx.beginPath();
     ctx.arc(cx, cy, r - 6, 0, TAU);
     ctx.stroke();
-    ctx.shadowBlur = 0;
 
     ctx.lineCap = 'round';
     ctx.lineWidth = Math.max(2, TAU * r / RING_BARS * 0.5);
@@ -138,7 +138,7 @@ export function createVisualizer(canvas, engine) {
       const cos = Math.cos(a);
       const sin = Math.sin(a);
       const end = r + 3 + v * reach;
-      ctx.strokeStyle = `hsl(${180 + k / half * 140}, 100%, ${45 + v * 25}%)`;
+      ctx.strokeStyle = ['#e8432e', '#f2b01e', '#2f6fd0'][Math.floor(k / half * 2.99)];
       ctx.beginPath();
       ctx.moveTo(cx + cos * r, cy + sin * r);
       ctx.lineTo(cx + cos * end, cy + sin * end);
@@ -147,7 +147,7 @@ export function createVisualizer(canvas, engine) {
   }
 
   function terrain(now, dt) {
-    const { w, h, dpr } = view;
+    const { w, h } = view;
     const freq = engine.getFreqData();
     const peaks = [];
     ctx.clearRect(0, 0, w, h);
@@ -177,18 +177,16 @@ export function createVisualizer(canvas, engine) {
       body.lineTo(0, h);
       body.closePath();
       const fill = ctx.createLinearGradient(0, baseY - amp, 0, h);
-      fill.addColorStop(0, `hsla(${hue}, 100%, 55%, 0.6)`);
-      fill.addColorStop(1, `hsla(${hue}, 100%, 55%, 0.04)`);
-      ctx.fillStyle = '#080a12';
+      fill.addColorStop(0, `hsla(${hue}, 80%, 55%, 0.9)`);
+      fill.addColorStop(1, `hsla(${hue}, 80%, 55%, 0.5)`);
+      ctx.fillStyle = paper;
       ctx.fill(body);
       ctx.fillStyle = fill;
       ctx.fill(body);
 
       ctx.save();
-      ctx.shadowColor = `hsl(${hue}, 100%, 60%)`;
-      ctx.shadowBlur = 12 * dpr;
-      ctx.strokeStyle = `hsl(${hue}, 100%, 68%)`;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.stroke(ridge);
       ctx.restore();
@@ -199,11 +197,11 @@ export function createVisualizer(canvas, engine) {
     [...BANDS.keys()].reverse().forEach((b, row) => {
       const { name, lo, hi, hue } = BANDS[b];
       const y = 20 + row * 20;
-      ctx.fillStyle = `hsl(${hue}, 100%, 62%)`;
+      ctx.fillStyle = `hsl(${hue}, 80%, 50%)`;
       ctx.beginPath();
       ctx.arc(20, y, 4, 0, TAU);
       ctx.fill();
-      ctx.fillStyle = '#e8ecf6';
+      ctx.fillStyle = ink;
       ctx.fillText(`${name}  ${hzLabel(lo)}–${hzLabel(hi)} Hz  ${Math.round(peaks[b] * 100)}%`, 32, y);
     });
   }
