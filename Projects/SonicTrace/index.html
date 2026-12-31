@@ -32,6 +32,7 @@
     <button role="tab" id="tab-dna" data-module="dna" aria-controls="stage" aria-selected="false" tabindex="-1">Audio DNA</button>
     <button role="tab" id="tab-rhythm" data-module="rhythm" aria-controls="stage" aria-selected="false" tabindex="-1">Rhythm Detective</button>
     <button role="tab" id="tab-freq" data-module="freq" aria-controls="stage" aria-selected="false" tabindex="-1">Frequency Lab</button>
+    <button role="tab" id="tab-lyrics" data-module="lyrics" aria-controls="stage" aria-selected="false" tabindex="-1">Kinetic Lyrics</button>
     <button role="tab" id="tab-studio" data-module="studio" aria-controls="stage" aria-selected="false" tabindex="-1">Visual Studio</button>
   </nav>
 
@@ -46,10 +47,14 @@
       </div>
     </div>
     <div id="intelPanel" class="intel" hidden></div>
+    <div id="dnaPanel" class="module-panel" hidden></div>
+    <div id="rhythmPanel" class="module-panel" hidden></div>
+    <div id="freqPanel" class="module-panel" hidden></div>
+    <div id="lyricsPanel" class="module-panel" hidden></div>
+    <div id="studioPanel" class="module-panel" hidden></div>
     <div id="canvasWrap" class="canvas-wrap">
       <canvas id="mainCanvas" aria-label="Audio visualization"></canvas>
       <span id="boom" class="boom" aria-hidden="true">BOOM!</span>
-      <div id="overlay" class="overlay" hidden>Module analysis not yet implemented</div>
     </div>
   </main>
 

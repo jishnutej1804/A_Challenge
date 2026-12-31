@@ -1,25 +1,41 @@
 import engine from './audioEngine.js';
 import { createVisualizer } from './visualizer.js';
 import { createAudioIntel } from './audioIntel.js';
+import { createAudioDNA } from './audioDNA.js';
+import { createRhythmDetective } from './rhythmDetective.js';
+import { createFreqLab } from './freqLab.js';
+import { createKineticStage } from './kineticStage.js';
+import { createVisualStudio } from './visualStudio.js';
 
 const $ = id => document.getElementById(id);
 const ui = Object.fromEntries([
-  'status', 'stage', 'moduleTitle', 'moduleDesc', 'mainCanvas', 'overlay', 'vizModes', 'fileInput', 'micBtn',
-  'demoBtn', 'playBtn', 'currentTime', 'scrubber', 'duration', 'volume', 'trackName', 'intelPanel', 'canvasWrap'
+  'status', 'stage', 'moduleTitle', 'moduleDesc', 'mainCanvas', 'vizModes', 'fileInput', 'micBtn',
+  'demoBtn', 'playBtn', 'currentTime', 'scrubber', 'duration', 'volume', 'trackName',
+  'intelPanel', 'dnaPanel', 'rhythmPanel', 'freqPanel', 'lyricsPanel', 'studioPanel', 'canvasWrap'
 ].map(id => [id, $(id)]));
 
 const modules = {
   live: 'Real-time spectrum and waveform',
   intel: 'Loudness, tempo and key insights',
-  dna: 'A unique fingerprint of your track',
-  rhythm: 'Beat and onset detection',
-  freq: 'Band-by-band frequency inspection',
-  studio: 'Custom visual compositions'
+  dna: '12-feature fingerprint, generative art & track compare',
+  rhythm: 'Spectral-flux onsets, 16-step beat grid & drops',
+  freq: 'Live BiquadFilter studio & stem isolation presets',
+  lyrics: 'Beat-reactive kinetic typography, .lrc sync & Whisper AI',
+  studio: 'Custom palettes, PNG capture & .webm video export'
 };
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const viz = createVisualizer(ui.mainCanvas, engine);
-const intel = createAudioIntel(ui.intelPanel, engine);
+const panels = {
+  live: { el: ui.canvasWrap, controller: viz },
+  intel: { el: ui.intelPanel, controller: createAudioIntel(ui.intelPanel, engine) },
+  dna: { el: ui.dnaPanel, controller: createAudioDNA(ui.dnaPanel, engine) },
+  rhythm: { el: ui.rhythmPanel, controller: createRhythmDetective(ui.rhythmPanel, engine) },
+  freq: { el: ui.freqPanel, controller: createFreqLab(ui.freqPanel, engine) },
+  lyrics: { el: ui.lyricsPanel, controller: createKineticStage(ui.lyricsPanel, engine) },
+  studio: { el: ui.studioPanel, controller: createVisualStudio(ui.studioPanel, engine) }
+};
+
 let activeModule = 'live';
 let trackLabel = 'No source loaded';
 let scrubbing = false;
@@ -33,14 +49,13 @@ function selectTab(tab) {
   ui.stage.setAttribute('aria-labelledby', tab.id);
   ui.moduleTitle.textContent = tab.textContent;
   ui.moduleDesc.textContent = modules[activeModule];
-  const live = activeModule === 'live';
-  const isIntel = activeModule === 'intel';
-  ui.overlay.hidden = live;
-  ui.vizModes.hidden = !live;
-  ui.intelPanel.hidden = !isIntel;
-  ui.canvasWrap.hidden = isIntel;
-  if (live) viz.start(); else viz.stop();
-  if (isIntel) intel.start(); else intel.stop();
+  ui.vizModes.hidden = activeModule !== 'live';
+
+  for (const [key, { el, controller }] of Object.entries(panels)) {
+    const active = key === activeModule;
+    el.hidden = !active;
+    if (active) controller.start(); else controller.stop();
+  }
 }
 
 tabs.forEach((tab, index) => {
