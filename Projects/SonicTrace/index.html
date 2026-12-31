@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SonicTrace</title>
+  <script>
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fx.css">
 </head>
@@ -14,7 +20,10 @@
       <h1>Sonic<span>Trace</span></h1>
       <p>Visual Audio &amp; Rhythm Analyzer</p>
     </div>
-    <div id="status" class="status" role="status">Idle</div>
+    <div class="top-actions">
+      <div id="status" class="status" role="status">Idle</div>
+      <button id="themeBtn" class="btn" type="button">Dark mode</button>
+    </div>
   </header>
 
   <nav class="tabs glass" role="tablist" aria-label="Modules">
@@ -39,6 +48,7 @@
     <div id="intelPanel" class="intel" hidden></div>
     <div id="canvasWrap" class="canvas-wrap">
       <canvas id="mainCanvas" aria-label="Audio visualization"></canvas>
+      <span id="boom" class="boom" aria-hidden="true">BOOM!</span>
       <div id="overlay" class="overlay" hidden>Module analysis not yet implemented</div>
     </div>
   </main>
